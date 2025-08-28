@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5461900883911950672}
   - component: {fileID: 7003077895751827072}
   - component: {fileID: 2972934848216585287}
-  - component: {fileID: 6815103393609031745}
+  - component: {fileID: -5118984786458042587}
   m_Layer: 0
   m_Name: TileRevised
   m_TagString: Untagged
@@ -138,7 +138,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &6815103393609031745
+--- !u!114 &-5118984786458042587
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -147,10 +147,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 8122765104718444914}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7cdaefbb1a133e947be0f374d45ca9f2, type: 3}
+  m_Script: {fileID: 11500000, guid: bf24de83606820a4f9a5362475dc4dd0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tile
-  _tileName: 
+  m_EditorClassIdentifier: Assembly-CSharp::TileRevised
   _row: 0
   _col: 0
   _spriteRenderer: {fileID: 0}
+  _tileType: 0

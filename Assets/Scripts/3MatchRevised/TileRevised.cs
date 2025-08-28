@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -14,13 +14,13 @@ public enum TileType
     Horizontal,
     Vertical,
     Bomb,
-    Count, // Å¸ÀÏ Á¾·ù °³¼ö
+    Count, // íƒ€ì¼ ì¢…ë¥˜ ê°œìˆ˜
 }
 
 /// <summary>
-/// Å¸ÀÏ °³º° °´Ã¼ Å¬·¡½º
-/// µ¥ÀÌÅÍ¸¦ ´ã´çÇÏ´Â Model ¿ªÇÒ°ú
-/// »ç¿ëÀÚ ÀÔ·ÂÀ» Ã³¸®ÇÏ´Â Controller ¿ªÇÒÀ» µ¿½Ã¿¡ ¼öÇà
+/// íƒ€ì¼ ê°œë³„ ê°ì²´ í´ë˜ìŠ¤
+/// ë°ì´í„°ë¥¼ ë‹´ë‹¹í•˜ëŠ” Model ì—­í• ê³¼
+/// ì‚¬ìš©ì ì…ë ¥ì„ ì²˜ë¦¬í•˜ëŠ” Controller ì—­í• ì„ ë™ì‹œì— ìˆ˜í–‰
 /// </summary>
 [RequireComponent(typeof(SpriteRenderer), typeof(BoxCollider2D))]
 public class TileRevised : MonoBehaviour, IPointerClickHandler
@@ -33,6 +33,9 @@ public class TileRevised : MonoBehaviour, IPointerClickHandler
 
     public int Row => _row;
     public int Col => _col;
+    public Vector2Int BoardPos => new Vector2Int(_row, _col);
+    public Vector3 WorldPos(float boardSize) =>
+        new Vector3(_col - boardSize / 2f + 0.5f, _row - boardSize / 2f + 0.5f, 0f);
     public Sprite Sprite => _spriteRenderer.sprite;
     public TileType TileType => _tileType;
 
@@ -44,7 +47,7 @@ public class TileRevised : MonoBehaviour, IPointerClickHandler
     }
 
     /// <summary>
-    /// ÃÊ±âÈ­ ½Ã TileÀ» ¼³Á¤ÇÏ´Â ÇÔ¼ö
+    /// ì´ˆê¸°í™” ì‹œ Tileì„ ì„¤ì •í•˜ëŠ” í•¨ìˆ˜
     /// </summary>
     /// <param name="row"></param>
     /// <param name="col"></param>
@@ -56,35 +59,18 @@ public class TileRevised : MonoBehaviour, IPointerClickHandler
         _col = col;
         _tileType = type;
         _spriteRenderer.sprite = sprite;
-        gameObject.name = $"{type} ({row}, {col})";
+        gameObject.name = $"{type} ({row},{col})";
     }
 
     /// <summary>
-    /// TileÀÇ À§Ä¡¸¦ ¼³Á¤ÇÏ´Â ÇÔ¼ö
-    /// </summary>
-    /// <param name="row"></param>
-    /// <param name="col"></param>
-    public void SetPosition(int row, int col)
-    {
-        _row = row;
-        _col = col;
-        gameObject.name = $"{_tileType} ({row}, {col})";
-    }
-
-    /// <summary>
-    /// Å¸ÀÏ ¼±ÅÃ ½Ã »ö»ó º¯°æ ¹× ¾Ö´Ï¸ŞÀÌ¼Ç È¿°ú
+    /// íƒ€ì¼ ì„ íƒ ì‹œ ìƒ‰ìƒ ë³€ê²½ ë° ì• ë‹ˆë©”ì´ì…˜ íš¨ê³¼
     /// </summary>
     /// <param name="isSelected"></param>
     public void TileSelected(bool isSelected)
     {
         _spriteRenderer.color = isSelected ? Color.green : Color.white;
 
-        if (isSelected)
-        {
-            transform.DOScale(1.2f, 0.2f).SetEase(Ease.OutBack).OnComplete(() => { transform.localScale = new Vector3(1f, 1f, 1f); });
-        }
-
-        // »ç¿îµå ¹× ÀÌÆåÆ® Ã³¸®
+        // ì‚¬ìš´ë“œ ë° ì´í™íŠ¸ ì²˜ë¦¬
     }
 
     public void OnPointerClick(PointerEventData eventData)

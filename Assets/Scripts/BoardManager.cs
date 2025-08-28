@@ -1,4 +1,4 @@
-using NUnit.Framework;
+ï»¿using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -37,7 +37,7 @@ public class BoardManager : MonoBehaviour
     {
         InitializeBoard();
         UpdateScoreText();
-        SetMessage("°ÔÀÓ ½ÃÀÛ!");
+        SetMessage("ê²Œì„ ì‹œì‘!");
         
         Tile.OnTileClicked += HandleTileClick;
 
@@ -101,7 +101,7 @@ public class BoardManager : MonoBehaviour
     //        }
     //    }
 
-    //    int maxAttempts = 100; // ¹«ÇÑ ·çÇÁ ¹æÁö
+    //    int maxAttempts = 100; // ë¬´í•œ ë£¨í”„ ë°©ì§€
     //    int attempt = 0;
 
     //    do
@@ -117,7 +117,7 @@ public class BoardManager : MonoBehaviour
     //        attempt++;
     //        if (attempt > maxAttempts)
     //        {
-    //            Debug.LogError("º¸µå ÃÊ±âÈ­ Áß ¸ÅÄ¡ ¾ø´Â º¸µå¸¦ ¸¸µé ¼ö ¾ø½À´Ï´Ù.");
+    //            Debug.LogError("ë³´ë“œ ì´ˆê¸°í™” ì¤‘ ë§¤ì¹˜ ì—†ëŠ” ë³´ë“œë¥¼ ë§Œë“¤ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.");
     //            break;
     //        }
 
@@ -154,7 +154,7 @@ public class BoardManager : MonoBehaviour
         {
             _selectedTile = clickedTile;
             _selectedTile.ToggleSelection(true);
-            SetMessage("µÎ¹øÂ° Å¸ÀÏÀ» ¼±ÅÃÇÏ¼¼¿ä.");
+            SetMessage("ë‘ë²ˆì§¸ íƒ€ì¼ì„ ì„ íƒí•˜ì„¸ìš”.");
         }
         else
         {
@@ -162,7 +162,7 @@ public class BoardManager : MonoBehaviour
             {
                 _selectedTile.ToggleSelection(false);
                 _selectedTile = null;
-                SetMessage("´Ù½Ã ¼±ÅÃÇØÁÖ¼¼¿ä.");
+                SetMessage("ë‹¤ì‹œ ì„ íƒí•´ì£¼ì„¸ìš”.");
                 return;
             }
         }
@@ -180,14 +180,14 @@ public class BoardManager : MonoBehaviour
             _selectedTile.ToggleSelection(false);
             _selectedTile = clickedTile;
             _selectedTile.ToggleSelection(true);
-            SetMessage("´ÙÀ½ Å¸ÀÏÀ» ¼±ÅÃÇÏ¼¼¿ä.");
+            SetMessage("ë‹¤ìŒ íƒ€ì¼ì„ ì„ íƒí•˜ì„¸ìš”.");
         }
     }
 
     IEnumerator SwapAndProcessMatches(Tile tile1, Tile tile2)
     {
         _isProcessing = true;
-        SetMessage("Å¸ÀÏ ±³È¯ Áß...");
+        SetMessage("íƒ€ì¼ êµí™˜ ì¤‘...");
 
         _allTiles[tile1.Row, tile1.Col] = tile2;
         _allTiles[tile2.Row, tile2.Col] = tile1;
@@ -208,16 +208,16 @@ public class BoardManager : MonoBehaviour
 
         if (matches.Count > 0)
         {
-            // ¸ÅÄ¡ Ã³¸®
-            SetMessage("¸ÅÄ¡ ¹ß°ß! Å¸ÀÏ Á¦°Å Áß...");
+            // ë§¤ì¹˜ ì²˜ë¦¬
+            SetMessage("ë§¤ì¹˜ ë°œê²¬! íƒ€ì¼ ì œê±° ì¤‘...");
 
             StartCoroutine(ProcessMatchesRoutine());
         }
 
         else
         {
-            // ¿ø»ó º¹±Í
-            SetMessage("¸ÅÄ¡ ¾øÀ½, ¿ø»ó º¹±Í Áß...");
+            // ì›ìƒ ë³µê·€
+            SetMessage("ë§¤ì¹˜ ì—†ìŒ, ì›ìƒ ë³µê·€ ì¤‘...");
             _allTiles[tile1.Row, tile1.Col] = tile1;
             _allTiles[tile2.Row, tile2.Col] = tile2;
 
@@ -230,10 +230,10 @@ public class BoardManager : MonoBehaviour
             yield return StartCoroutine(MoveTile(tile1, pos1, SWAP_DURATION));
             yield return StartCoroutine(MoveTile(tile2, pos2, SWAP_DURATION));
 
-            SetMessage("Å¸ÀÏ ±³È¯ Ãë¼Ò, ¸ÅÄ¡ ¾øÀ½");
+            SetMessage("íƒ€ì¼ êµí™˜ ì·¨ì†Œ, ë§¤ì¹˜ ì—†ìŒ");
         }
 
-        // ¼±ÅÃ ÃÊ±âÈ­
+        // ì„ íƒ ì´ˆê¸°í™”
         _isProcessing = false;
         _selectedTile.ToggleSelection(false);
         _selectedTile = null;
@@ -258,32 +258,49 @@ public class BoardManager : MonoBehaviour
 
     List<Vector2Int> FindMatches()
     {
+        // ë°˜í™˜í•  ë§¤ì¹˜ëœ íƒ€ì¼ ìœ„ì¹˜ ë¦¬ìŠ¤íŠ¸
         List<Vector2Int> matches = new List<Vector2Int>();
 
-        // °¡·Î ¸ÅÄ¡ È®ÀÎ
+        // ê°€ë¡œ ë§¤ì¹˜ í™•ì¸
+        // í–‰ì€ 8ì¤„ ëª¨ë‘ ëŒì•„ë„ë¨
         for (int row = 0; row < BOARD_SIZE; row++)
         {
+            // ì—´ì€ 3ì¹¸ ë§¤ì¹˜ë¥¼ í™•ì¸í•´ì•¼ í•˜ë¯€ë¡œ 6ê¹Œì§€ë§Œ ëŒì•„ì•¼í•¨(ê·¸ë˜ì•¼ 6,7,8 3ì¹¸ ë§¤ì¹˜ í™•ì¸ ê°€ëŠ¥)
             for (int col = 0; col <= BOARD_SIZE - MATCH_LENGTH; col++)
             {
+                // í˜„ì¬ íƒ€ì¼ì„ í™•ì¸í•˜ê¸° ìœ„í•´ íƒ€ì¼ ê°ì²´ë¥¼ í•˜ë‚˜ ìƒì„±í•˜ì—¬ í˜„ì¬ íƒ€ì¼ì„ í• ë‹¹
                 Tile currentTile = _allTiles[row, col];
+
+                // null ì²´í¬
                 if (currentTile == null) continue;
 
+                // 3ì¹¸ ë§¤ì¹˜ë¥¼ í™•ì¸í•˜ê¸° ìœ„í•œ ì¹´ìš´íŠ¸ ë³€ìˆ˜
                 int matchCount = 1;
+
+                // ì´ë²ˆ ë£¨í”„ì—ì„œ ë§¤ì¹˜ëœ íƒ€ì¼ ìœ„ì¹˜ë¥¼ ì €ì¥í•  ë¦¬ìŠ¤íŠ¸
+                // ì´ë²ˆ ë£¨í”„ì—ì„œ chLength(3) ì´ìƒ ë§¤ì¹˜ë˜ë©´ matches ë¦¬ìŠ¤íŠ¸ì— ì¶”ê°€ë  ì˜ˆì •
+                // ë§Œì•½ 3ì¹¸ ë§¤ì¹˜ê°€ ì•ˆë˜ë©´ ë²„ë ¤ì§(GCê°€ ì•Œì•„ì„œ ì²˜ë¦¬)
                 List<Vector2Int> currentMatch = new List<Vector2Int> { new Vector2Int(row, col) };
 
+                // í˜„ì¬ íƒ€ì¼ê³¼ ì˜¤ë¥¸ìª½ íƒ€ì¼ 2ì¹¸ì„ ë¹„êµí•˜ì—¬ ë§¤ì¹˜ë˜ëŠ”ì§€ í™•ì¸
                 for (int i = 1; i < MATCH_LENGTH; i++)
                 {
+                    // ì˜¤ë¥¸ìª½ íƒ€ì¼ì´ nullì´ ì•„ë‹ˆê³ , í˜„ì¬ íƒ€ì¼ê³¼ íƒ€ì…ì´ ê°™ë‹¤ë©´
                     if (_allTiles[row, col + i] != null && _allTiles[row, col + i].TileType == currentTile.TileType)
                     {
+                        // ë§¤ì¹˜ ì¹´ìš´íŠ¸ í•˜ë‚˜ ì¦ê°€
                         matchCount++;
+                        // ì´ë²ˆ ë£¨í”„ì—ì„œ ë§¤ì¹˜ëœ íƒ€ì¼ ìœ„ì¹˜ ë¦¬ìŠ¤íŠ¸ì— ì¶”ê°€
                         currentMatch.Add(new Vector2Int(row, col + i));
                     }
+                    // ë§¤ì¹˜ê°€ ëŠê¸°ë©´ ë°˜ë³µë¬¸ íƒˆì¶œ
                     else
                     {
                         break;
                     }
                 }
 
+                // 3ì¹¸ ì´ìƒ ë§¤ì¹˜ë˜ì—ˆìœ¼ë©´ matches ë¦¬ìŠ¤íŠ¸ì— ì´ë²ˆ ë£¨í”„ì—ì„œ ë§¤ì¹˜ëœ íƒ€ì¼ ìœ„ì¹˜ ë¦¬ìŠ¤íŠ¸ë¥¼ ì¶”ê°€
                 if (matchCount >= MATCH_LENGTH)
                 {
                     matches.AddRange(currentMatch);
@@ -291,7 +308,7 @@ public class BoardManager : MonoBehaviour
             }
         }
 
-        // ¼¼·Î ¸ÅÄ¡ È®ÀÎ
+        // ì„¸ë¡œ ë§¤ì¹˜ í™•ì¸
         for(int col = 0; col < BOARD_SIZE; col++)
         {
             for(int row = 0; row <= BOARD_SIZE - MATCH_LENGTH; row++)
@@ -325,7 +342,7 @@ public class BoardManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¸ÅÄ¡ Á¦°Å -> Å¸ÀÏ ³«ÇÏ -> ºóÄ­ Ã¤¿ì±â -> ¸ÅÄ¡ È®ÀÎ ¹İº¹
+    /// ë§¤ì¹˜ ì œê±° -> íƒ€ì¼ ë‚™í•˜ -> ë¹ˆì¹¸ ì±„ìš°ê¸° -> ë§¤ì¹˜ í™•ì¸ ë°˜ë³µ
     /// </summary>
     /// <returns></returns>
     IEnumerator ProcessMatchesRoutine()
@@ -338,7 +355,7 @@ public class BoardManager : MonoBehaviour
 
             if (matchesFound.Count == 0) break;
 
-            // ¸ÅÄ¡µÈ Å¸ÀÏ Á¦°Å
+            // ë§¤ì¹˜ëœ íƒ€ì¼ ì œê±°
             foreach (var pos in matchesFound)
             {
                 if (_allTiles[pos.x, pos.y] != null)
@@ -348,7 +365,7 @@ public class BoardManager : MonoBehaviour
                 }
             }
 
-            _score += matchesFound.Count * 10; // ¸ÅÄ¡µÈ Å¸ÀÏ °³¼ö¿¡ ºñ·ÊÇÏ¿© Á¡¼ö Ãß°¡
+            _score += matchesFound.Count * 10; // ë§¤ì¹˜ëœ íƒ€ì¼ ê°œìˆ˜ì— ë¹„ë¡€í•˜ì—¬ ì ìˆ˜ ì¶”ê°€
             UpdateScoreText();
             yield return new WaitForSeconds(0.1f);
 
@@ -361,7 +378,7 @@ public class BoardManager : MonoBehaviour
             matchesFound = FindMatches();
             if (matchesFound.Count > 0)
             {
-                SetMessage("¿¬¼Ó ¸ÅÄ¡ ¹ß°ß!");
+                SetMessage("ì—°ì† ë§¤ì¹˜ ë°œê²¬!");
                 yield return new WaitForSeconds(0.1f);
             }
         } while (true);
@@ -394,7 +411,7 @@ public class BoardManager : MonoBehaviour
 
                             yield return StartCoroutine(MoveTile(tileToMove, targetPos, SWAP_DURATION));
                             anyTileMoved = true;
-                            break; // ÇÑ Ä­¸¸ ÀÌµ¿½ÃÅ°°í ´ÙÀ½ Ä­À¸·Î
+                            break; // í•œ ì¹¸ë§Œ ì´ë™ì‹œí‚¤ê³  ë‹¤ìŒ ì¹¸ìœ¼ë¡œ
                         }
                     }
                 }
@@ -444,7 +461,7 @@ public class BoardManager : MonoBehaviour
         _selectedTile = null;
         _score = 0;
         UpdateScoreText();
-        SetMessage("»õ °ÔÀÓ ½ÃÀÛ");
+        SetMessage("ìƒˆ ê²Œì„ ì‹œì‘");
 
         InitializeBoard();
     }
